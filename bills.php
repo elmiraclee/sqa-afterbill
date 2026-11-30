@@ -254,7 +254,7 @@ unset($_SESSION['flash_budget_warning']);
         .user-info { flex: 1; min-width: 0; }
         .user-name { font-size: 0.82rem; font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-        .main { margin-left: var(--sidebar-width); flex: 1; display: flex; flex-direction: column; min-height: 100vh; }
+        .main { margin-left: var(--sidebar-width); flex: 1; display: flex; flex-direction: column; min-height: 100vh; min-width: 0; }
 
         .topbar {
             background: var(--white);
@@ -390,7 +390,7 @@ unset($_SESSION['flash_budget_warning']);
         tbody tr:last-child td { border-bottom: none; }
         tbody tr:hover { background: #F9FAFB; }
 
-        .bill-name-cell { font-weight: 600; }
+        .bill-name-cell { font-weight: 600; min-width: 130px; overflow-wrap: anywhere; }
         .bill-recurring-tag {
             display: inline-block;
             margin-left: 6px;
@@ -433,7 +433,7 @@ unset($_SESSION['flash_budget_warning']);
         .bulk-bar .bulk-hint { color: var(--text-muted); font-size: 0.75rem; }
         th.check-col, td.check-col { width: 36px; padding-right: 0; }
         .check-col input { width: 16px; height: 16px; cursor: pointer; }
-        .bill-balance { display: block; margin-top: 3px; font-size: 0.72rem; color: var(--text-muted); white-space: nowrap; }
+        .bill-balance { display: block; margin-top: 3px; font-size: 0.72rem; color: var(--text-muted); white-space: normal; }
 
         .btn-pay {
             display: inline-flex;
@@ -493,6 +493,11 @@ unset($_SESSION['flash_budget_warning']);
         .empty-state p { font-size: 0.85rem; margin-bottom: 16px; }
 
         .table-scroll { overflow-x: auto; }
+
+        /* Keep the Actions column on screen when the sidebar leaves little room. */
+        @media (max-width: 1200px) {
+            thead th, tbody td { padding-left: 10px; padding-right: 10px; }
+        }
 
         @media (max-width: 680px) {
             .sidebar { transform: translateX(-100%); }
